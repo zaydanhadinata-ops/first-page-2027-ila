@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff7f8">
+<title>Kejutan Spesial 2027 🤍</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Quicksand',sans-serif}
+body{background:linear-gradient(135deg,#fff8fa 0%,#edf0f3 100%);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px;color:#333}
+.card{background:#fff;width:100%;max-width:430px;border-radius:26px;padding:32px 24px;box-shadow:0 14px 38px rgba(0,0,0,.09);text-align:center;position:relative;overflow:hidden;animation:fadeIn .5s ease}
+.step{display:none}.step.active{display:block;animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.emoji-art{font-size:56px;margin-bottom:16px;display:inline-block}
+h1{font-size:22px;line-height:1.4;margin-bottom:12px;color:#222}
+p{font-size:15px;line-height:1.7;color:#555;margin-bottom:20px}
+.dots{display:flex;justify-content:center;gap:10px;margin:18px 0;font-size:22px;color:#ff758f;letter-spacing:3px}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:250px;margin:0 auto 18px}
+.key{background:#f4f5f7;border:0;border-radius:14px;padding:14px;font-size:18px;font-weight:700;color:#333;cursor:pointer;transition:.15s}
+.key:active{transform:scale(.94);background:#ffe5ec}
+.clue{font-size:13px;color:#888;font-style:italic}
+.error-msg{color:#e63946;font-size:13px;min-height:18px;margin-bottom:8px}
+.btn{background:#ff758f;color:#fff;border:0;padding:12px 24px;border-radius:50px;font-size:15px;font-weight:700;cursor:pointer;margin:6px;transition:.2s}
+.btn:hover{background:#ff5c7c;transform:translateY(-2px)}
+.btn-secondary{background:#f1f3f5;color:#555;box-shadow:none}
+.btn-secondary:hover{background:#e9ecef}
+.letter-box{background:#fff9fa;border:1px solid #ffe5ec;border-radius:16px;padding:20px;text-align:left;max-height:340px;overflow-y:auto;margin-bottom:20px;font-size:14.5px;line-height:1.8;color:#444;white-space:pre-line}
+.music-btn{position:fixed;bottom:20px;right:20px;background:#fff;border:1px solid #eee;width:46px;height:46px;border-radius:50%;font-size:19px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.1);color:#ff758f}
+@media(max-width:380px){.card{padding:26px 18px}h1{font-size:20px}}
+</style>
+</head>
+<body>
+<main class="card">
+  <section class="step active" id="step-1">
+    <div class="emoji-art">🧸🤍</div>
+    <h1 id="greeting-title">HIII ILA!! ADA KEJUTAN NIH 🤍</h1>
+    <p>Masukkan password dulu yaa hihiii</p>
+    <div class="dots" id="pin-dots">♡ ♡ ♡ ♡</div>
+    <div class="error-msg" id="error-msg" aria-live="polite"></div>
+    <div class="keypad">
+      <button class="key" onclick="pressKey('1')">1</button><button class="key" onclick="pressKey('2')">2</button><button class="key" onclick="pressKey('3')">3</button>
+      <button class="key" onclick="pressKey('4')">4</button><button class="key" onclick="pressKey('5')">5</button><button class="key" onclick="pressKey('6')">6</button>
+      <button class="key" onclick="pressKey('7')">7</button><button class="key" onclick="pressKey('8')">8</button><button class="key" onclick="pressKey('9')">9</button>
+      <button class="key" onclick="clearPin()">C</button><button class="key" onclick="pressKey('0')">0</button><button class="key" onclick="backspacePin()">⌫</button>
+    </div>
+    <div class="clue" id="pin-clue">Petunjuk: tahun baru kita 🤍</div>
+  </section>
+
+  <section class="step" id="step-2">
+    <div class="emoji-art">🥹✨</div><h1>WAAAAA!! BERHASIL DIBUKAAA</h1>
+    <p>Akhirnya kebuka juga!! Ternyata masih inget passwordnya hihiii.</p>
+    <button class="btn" onclick="nextStep(3)">Tap di sini ♡</button>
+  </section>
+
+  <section class="step" id="step-3">
+    <div class="emoji-art">🥳🎉</div><h1 id="ready-title">Ila, sudah siap masuk ke tahun yang baru??</h1>
+    <p id="think-text">Jawab jujur yaa sebelum lanjut!</p>
+    <button class="btn" onclick="nextStep(4)">Tentu saja!! 🤍</button>
+    <button class="btn btn-secondary" onclick="dodgeButton()">Hmm pikir-pikir dulu</button>
+  </section>
+
+  <section class="step" id="step-4">
+    <div class="emoji-art">💌🌷</div><h1>YEAYYYY!!</h1>
+    <p>Makasih udah mau buka kejutan kecil dari aku. Siap-siap yaa, ada pesan spesial buat kamu!!</p>
+    <button class="btn" onclick="nextStep(5)">GASSS BUKA!! ♡</button>
+  </section>
+
+  <section class="step" id="step-5">
+    <div class="emoji-art">🤍✨</div><h1 id="letter-header">SELAMAT TAHUN BARU 2027, ILA!</h1>
+    <div class="letter-box" id="letter-content"></div>
+    <button class="btn" onclick="nextStep(6)">Kejutan berikutnya 🤍</button>
+  </section>
+
+  <section class="step" id="step-6">
+    <div class="emoji-art">🥂🌟</div><h1>BERSORAK UNTUK 2027!!</h1>
+    <p>Semoga tahun ini dipenuhi banyak hal baik, kesempatan baru, dan cerita yang menyenangkan. Semoga 2027 membawa banyak kebahagiaan buat kamu, Ila! 🤍</p>
+    <button class="btn btn-secondary" onclick="restart()">Putar ulang ♡</button>
+  </section>
+</main>
+
+<button class="music-btn" id="music-toggle" onclick="toggleMusic()" title="Putar/Jeda Musik" aria-label="Putar atau jeda musik">♪</button>
+<audio id="bg-music" loop></audio>
+
+<script>
+const CONFIG = {
+  namaPenerima: "Ila",
+  pinRahasia: "2027",
+  petunjukPin: "Petunjuk: tahun baru kita 🤍",
+  isiSurat: `Selamat Tahun Baru 2027, Ila! 🤍
+
+Semoga tahun ini hidup berjalan lebih ramah buat kamu. Semua hal yang sedang kamu perjuangkan, rencana yang kamu susun, dan keinginan yang selama ini kamu simpan semoga satu demi satu tercapai ya!
+
+Jangan terlalu memaksakan diri. Nikmati hidup, jangan sampai terlalu sibuk mengejar banyak hal sampai lupa cara beristirahat dan menikmati hari.
+
+Terima kasih sudah menjadi bagian dari cerita di tahun kemarin. Apa pun yang pernah terjadi, semoga kita bisa melangkah ke tahun baru dengan hati yang lebih ringan.
+
+Jaga kesehatan, jangan lupa makan, dan semoga 2027 membawa banyak kejutan baik buat kamu.
+
+Salam sejahtera selalu 🤍`
+};
+
+let currentInput = "";
+const maxLen = CONFIG.pinRahasia.length;
+const audio = document.getElementById("bg-music");
+
+document.getElementById("greeting-title").innerText = `HIII ${CONFIG.namaPenerima.toUpperCase()}!! ADA KEJUTAN NIH 🤍`;
+document.getElementById("ready-title").innerText = `${CONFIG.namaPenerima}, sudah siap masuk ke tahun yang baru??`;
+document.getElementById("letter-header").innerText = `SELAMAT TAHUN BARU 2027, ${CONFIG.namaPenerima.toUpperCase()}!`;
+document.getElementById("pin-clue").innerText = CONFIG.petunjukPin;
+document.getElementById("letter-content").innerText = CONFIG.isiSurat;
+
+function updateDots(){
+  const display = [];
+  for(let i=0;i<maxLen;i++) display.push(i<currentInput.length ? "♥" : "♡");
+  document.getElementById("pin-dots").innerText = display.join(" ");
+}
+function pressKey(num){
+  if(currentInput.length<maxLen){
+    currentInput+=num; updateDots();
+    document.getElementById("error-msg").innerText="";
+    if(currentInput.length===maxLen) checkPin();
+  }
+}
+function backspacePin(){currentInput=currentInput.slice(0,-1);updateDots();}
+function clearPin(){currentInput="";updateDots();document.getElementById("error-msg").innerText="";}
+function checkPin(){
+  if(currentInput===CONFIG.pinRahasia){
+    playMusic();
+    setTimeout(()=>nextStep(2),300);
+  }else{
+    document.getElementById("error-msg").innerText="Password salah, coba inget-inget lagi hihiii!";
+    setTimeout(clearPin,700);
+  }
+}
+function nextStep(stepNumber){
+  document.querySelectorAll(".step").forEach(el=>el.classList.remove("active"));
+  document.getElementById(`step-${stepNumber}`).classList.add("active");
+}
+function dodgeButton(){
+  const messages=[
+    "Eits ga boleh ragu-ragu dong! 😜",
+    "Harus siap pokoknya!! ✨",
+    "Tombol ini lagi rusak, klik yang pink aja hihiii 🤍"
+  ];
+  const randomMsg=messages[Math.floor(Math.random()*messages.length)];
+  document.getElementById("think-text").innerText=randomMsg;
+}
+function restart(){clearPin();nextStep(1);}
+function playMusic(){
+  if(audio.querySelector("source") || audio.src){
+    audio.play().catch(()=>{});
+  }
+}
+function toggleMusic(){
+  if(!audio.src && !audio.querySelector("source")){
+    alert("Musik belum ditambahkan. Kamu bisa memasukkan link MP3 pada elemen audio di file HTML.");
+    return;
+  }
+  if(audio.paused){audio.play().catch(()=>{});}else{audio.pause();}
+  document.getElementById("music-toggle").innerText=audio.paused?"♪":"Ⅱ";
+}
+</script>
+</body>
+</html>
